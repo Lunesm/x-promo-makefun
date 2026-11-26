@@ -7,13 +7,14 @@ import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const SOURCE_NAME = "POST.json";
+const FALLBACK_OUTPUT_DIR = "/output";
 
 function repoDir(): string {
   return process.env.MAKEFUN_BOT_DIR ?? ".";
 }
 
 function outputDir(): string {
-  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  return process.env.MAKEFUN_OUTPUT_DIR ?? FALLBACK_OUTPUT_DIR;
 }
 
 function handInPostFile(): void {
